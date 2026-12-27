@@ -1,0 +1,5 @@
+*.pcap
+eve.json
+pw.txt
+hydra.restore
+.env
