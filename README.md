@@ -1,7 +1,9 @@
-# Faro SOC: laboratorio de ciberseguridad en casa
+# Faro SOC
 
-Proyectos prácticos documentados paso a paso, con sus pruebas y sus errores. Todo se ejecuta solo sobre equipos propios.
+Laboratorio de ciberseguridad montado en casa con equipos propios. Cada proyecto es una guía que puedes repetir en tu red, con los comandos, las capturas, los errores que tuve y cómo los resolví.
 
-| Nº | Proyecto | Herramientas | Estado |
+| Nº | Proyecto | Qué hace | Herramientas |
 |---|---|---|---|
-| 1 | [Detección de intrusiones](01-suricata/) | Suricata, Nmap, Hydra | En curso |
+| 1 | [Detección de intrusiones](01-suricata/) | Detecta escaneos de puertos, fuerza bruta SSH y scripts de Nmap | Suricata, Nmap, Hydra |
+
+> Prueba estas técnicas solo en equipos tuyos o con autorización por escrito.
