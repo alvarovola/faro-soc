@@ -6,17 +6,23 @@ Convertí un portátil viejo en un sensor de intrusiones con Suricata, preparé 
 
 **Resultado:** las tres reglas detectaron su ataque, y documento un falso positivo real y cómo distinguirlo.
 
+![Kali ataca por la red local los servicios de la ThinkPad. Suricata inspecciona una copia del tráfico y escribe alertas en eve.json, que comparo con los registros de SSH de journalctl](img/arquitectura.png)
+
+## Reglas de un vistazo
+
+| SID | Qué detecta | MITRE ATT&CK | Límite conocido |
+|---|---|---|---|
+| [1000001](#4-regla-1-escaneo-de-puertos) | Escaneo de puertos: 30 intentos de conexión en 10 segundos | T1046 | No ve los escaneos lentos |
+| [1000002](#5-regla-2-fuerza-bruta-ssh) | Fuerza bruta SSH: 5 conexiones en 60 segundos | T1110.001 | Salta con tareas automáticas legítimas; no ve clientes como Paramiko o PuTTY |
+| [1000003](#6-regla-3-scripts-http-de-nmap) | Scripts HTTP de Nmap, por su User-Agent | T1595.002 | Se esquiva cambiando el User-Agent |
+
+El archivo completo está en [`reglas/local.rules`](reglas/local.rules).
+
 ## Problema
 
 Sin un IDS, un escaneo de puertos o un ataque de fuerza bruta contra un equipo de mi red puede pasar sin que me entere. Con este sensor quiero que esos intentos generen una alerta y aprender a distinguir un ataque del uso normal.
 
 ## Arquitectura
-
-```mermaid
-flowchart LR
-  A["Atacante<br/>Kali Linux<br/>nmap, hydra"] -->|Wi-Fi / LAN| S["Sensor<br/>ThinkPad, Ubuntu 26.04.1<br/>Suricata 8.0.9"]
-  S --> E["eve.json"]
-```
 
 | Equipo | Papel | IP |
 |---|---|---|
